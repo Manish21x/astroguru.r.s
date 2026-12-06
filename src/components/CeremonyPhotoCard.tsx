@@ -46,7 +46,7 @@ export const CeremonyPhotoCard: React.FC<CeremonyPhotoCardProps> = ({
       {/* Permanent Authentic Ceremony Photograph Display */}
       <div 
         onClick={handleEnlargeClick}
-        className="relative w-full h-full min-h-[360px] bg-[#0A0714] overflow-hidden flex items-center justify-center cursor-pointer"
+        className="relative w-full h-full min-h-[260px] sm:min-h-[360px] bg-[#0A0714] overflow-hidden flex items-center justify-center cursor-pointer"
       >
         <img
           src={displayPhoto}
@@ -64,26 +64,27 @@ export const CeremonyPhotoCard: React.FC<CeremonyPhotoCardProps> = ({
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0914] via-transparent to-[#0B0914]/50 pointer-events-none" />
 
         {/* Top Ceremony Badge */}
-        <div className="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#0B0914]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[11px] font-bold text-[#FFDF78] shadow-lg">
+        <div className="absolute top-2.5 left-2.5 right-2.5 sm:top-3 sm:left-3 sm:right-3 flex items-center justify-between gap-2 z-10">
+          <div className="inline-flex items-center space-x-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-[#0B0914]/90 backdrop-blur-md border border-[#D4AF37]/50 text-[10px] sm:text-[11px] font-bold text-[#FFDF78] shadow-lg min-w-0">
             {awardType === 'pride' ? (
               <>
-                <Award className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Pride National Award • Season 7</span>
+                <Award className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <span className="truncate">Pride National Award • Season 7</span>
               </>
             ) : (
               <>
-                <Trophy className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Jaipur Green Developers Award</span>
+                <Trophy className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                <span className="truncate">Jaipur Green Developers Award</span>
               </>
             )}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               onClick={handleEnlargeClick}
               title="View Fullscreen"
-              className="p-1.5 rounded-lg bg-[#0B0914]/80 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-[#0B0914] border border-[#D4AF37]/40 transition-colors shadow cursor-pointer"
+              aria-label="View photo fullscreen"
+              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-xl bg-[#0B0914]/80 hover:bg-[#D4AF37] text-[#D4AF37] hover:text-[#0B0914] border border-[#D4AF37]/40 transition-colors shadow cursor-pointer soft-press"
             >
               <Maximize2 className="w-4 h-4" />
             </button>
@@ -91,20 +92,20 @@ export const CeremonyPhotoCard: React.FC<CeremonyPhotoCardProps> = ({
         </div>
 
         {/* Bottom Title on Photo */}
-        <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-[#0E0A1E]/95 backdrop-blur-md border border-[#D4AF37]/40 shadow-xl z-10">
-          <div className="flex items-center justify-between">
-            <div>
-              <h4 className="text-sm font-bold font-heading text-[#F3EFE6] flex items-center gap-1.5">
-                {ASTROLOGER_PROFILE.name}
-                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+        <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 p-2.5 sm:p-3 rounded-xl bg-[#0E0A1E]/95 backdrop-blur-md border border-[#D4AF37]/40 shadow-xl z-10">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <h4 className="text-xs sm:text-sm font-bold font-heading text-[#F3EFE6] flex items-center gap-1.5 truncate">
+                <span className="truncate">{ASTROLOGER_PROFILE.name}</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
               </h4>
-              <p className="text-[11px] text-[#D4AF37]">
+              <p className="text-[10px] sm:text-[11px] text-[#D4AF37] truncate">
                 {awardType === 'pride' 
-                  ? 'Presented by Radisson Blu • Powered by Insights Success' 
+                  ? 'Presented by Radisson Blu • Insights Success' 
                   : 'National Excellence Felicitation Ceremony'}
               </p>
             </div>
-            <span className="text-[10px] bg-[#D4AF37]/25 text-[#FFDF78] font-bold px-2 py-0.5 rounded border border-[#D4AF37]/40">
+            <span className="hidden sm:inline-block text-[10px] bg-[#D4AF37]/25 text-[#FFDF78] font-bold px-2 py-0.5 rounded border border-[#D4AF37]/40 shrink-0">
               Official Photo
             </span>
           </div>

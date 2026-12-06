@@ -9,7 +9,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenWhatsApp, onSelectPolicy }) => {
   return (
-    <footer id="contact" className="bg-[#07050E] text-[#F3EFE6] border-t border-[#D4AF37]/20 pt-16 pb-12 relative overflow-hidden">
+    <footer id="contact" className="bg-[#07050E] text-[#F3EFE6] border-t border-[#D4AF37]/20 pt-12 sm:pt-16 pb-28 md:pb-12 relative overflow-hidden">
       {/* Subtle mandala background accent */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#D4AF37]/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -163,21 +163,21 @@ export const Footer: React.FC<FooterProps> = ({ onOpenWhatsApp, onSelectPolicy }
             <strong>Vedic Disclaimer:</strong> Astrology is an ancient empirical science and philosophical guide based on planetary positions and karma theory. Insights provided by {ASTROLOGER_PROFILE.name} are intended for spiritual guidance, self-reflection, and personal counseling. They are not a substitute for professional legal, medical, or financial certifications.
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8E8270]">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8E8270] text-center sm:text-left">
             <div>
               © 2026 {ASTROLOGER_PROFILE.name}. All Rights Reserved.
             </div>
 
-            <div className="flex flex-wrap items-center space-x-4">
-              <button onClick={() => onSelectPolicy('Privacy Policy')} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <button onClick={() => onSelectPolicy('Privacy Policy')} className="py-1.5 hover:text-[#D4AF37] transition-colors cursor-pointer">
                 Privacy Policy
               </button>
-              <span>•</span>
-              <button onClick={() => onSelectPolicy('Terms of Service')} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+              <span className="hidden sm:inline">•</span>
+              <button onClick={() => onSelectPolicy('Terms of Service')} className="py-1.5 hover:text-[#D4AF37] transition-colors cursor-pointer">
                 Terms of Service
               </button>
-              <span>•</span>
-              <button onClick={() => onSelectPolicy('Consultation Ethics')} className="hover:text-[#D4AF37] transition-colors cursor-pointer">
+              <span className="hidden sm:inline">•</span>
+              <button onClick={() => onSelectPolicy('Consultation Ethics')} className="py-1.5 hover:text-[#D4AF37] transition-colors cursor-pointer">
                 Ethics & Confidentiality
               </button>
             </div>

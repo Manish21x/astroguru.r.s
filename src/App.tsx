@@ -17,7 +17,7 @@ import { PolicyModal } from './components/PolicyModal';
 import { AstrologerPhotoProvider } from './utils/photoStorage';
 import { ServiceItem, BlogPostItem } from './types';
 import { ASTROLOGER_PROFILE } from './data/astrologyData';
-import { MessageCircle, Phone, ShieldCheck, Lock } from 'lucide-react';
+import { MessageCircle, Phone, ShieldCheck, Lock, Instagram } from 'lucide-react';
 
 export default function App() {
   // Modal States
@@ -108,8 +108,8 @@ export default function App() {
           onSelectPolicy={(policy) => setSelectedPolicyName(policy)}
         />
 
-        {/* Floating Action Button: WhatsApp Quick Contact */}
-        <aside aria-label="Quick Contact Options" className="fixed bottom-6 right-6 z-40 flex flex-col items-end space-y-3">
+        {/* Desktop Floating Action Buttons */}
+        <aside aria-label="Quick Contact Options" className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end space-y-3">
           <a
             href={`tel:${ASTROLOGER_PROFILE.phone}`}
             id="floating-call-btn"
@@ -147,6 +147,43 @@ export default function App() {
             </div>
           </button>
         </aside>
+
+        {/* Mobile Soft Thumb-Zone Action Dock */}
+        <nav
+          aria-label="Quick Mobile Contact Bar"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0E0A1E]/92 backdrop-blur-xl border-t border-[#D4AF37]/25 px-3 pt-2 pb-safe shadow-[0_-8px_30px_rgba(0,0,0,0.55)]"
+        >
+          <div className="flex items-center gap-2 max-w-md mx-auto">
+            <button
+              onClick={() => handleOpenWhatsApp()}
+              id="mobile-dock-whatsapp-btn"
+              className="flex-1 min-h-[44px] px-3 py-2 rounded-2xl bg-[#25D366] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-[#25D366]/25 soft-press cursor-pointer"
+            >
+              <MessageCircle className="w-4 h-4 fill-white/20 shrink-0" />
+              <span className="whitespace-nowrap">WhatsApp Chat</span>
+            </button>
+
+            <a
+              href={`tel:${ASTROLOGER_PROFILE.phone}`}
+              id="mobile-dock-call-btn"
+              className="flex-1 min-h-[44px] px-3 py-2 rounded-2xl bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] text-[#0B0914] font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-[#D4AF37]/20 soft-press"
+            >
+              <Phone className="w-4 h-4 shrink-0" />
+              <span className="whitespace-nowrap">Call Now</span>
+            </a>
+
+            <a
+              href={ASTROLOGER_PROFILE.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="mobile-dock-instagram-btn"
+              className="min-w-[44px] min-h-[44px] rounded-2xl bg-[#E1306C]/15 border border-[#E1306C]/35 text-[#FF80AB] flex items-center justify-center shrink-0 soft-press"
+              aria-label="Follow on Instagram"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+          </div>
+        </nav>
 
         {/* Modal 1: Service Detail Breakdown Modal */}
         <ServiceDetailModal

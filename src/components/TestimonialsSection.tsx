@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { Star, CheckCircle, Quote, ChevronLeft, ChevronRight, MessageSquarePlus, Sparkles, X } from 'lucide-react';
 import { TESTIMONIALS_DATA } from '../data/astrologyData';
 import { TestimonialItem } from '../types';
@@ -12,6 +12,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [submittedFeedback, setSubmittedFeedback] = useState(false);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   // New review form state
   const [reviewerName, setReviewerName] = useState('');
@@ -26,10 +27,16 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % filteredTestimonials.length);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: 300, behavior: 'smooth' });
+    }
   };
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev - 1 + filteredTestimonials.length) % filteredTestimonials.length);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollBy({ left: -300, behavior: 'smooth' });
+    }
   };
 
   const handleSubmitReview = (e: React.FormEvent) => {
@@ -45,29 +52,29 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
   };
 
   return (
-    <section id="testimonials" className="py-20 bg-gradient-to-b from-[#0B0914] via-[#120D26] to-[#0B0914] relative border-t border-[#D4AF37]/15">
+    <section id="testimonials" className="py-14 sm:py-20 bg-gradient-to-b from-[#0B0914] via-[#120D26] to-[#0B0914] relative border-t border-[#D4AF37]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-5 sm:gap-6">
+          <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
+            <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
               <Star className="w-3.5 h-3.5 fill-[#D4AF37]" />
               <span>Verified Client Stories</span>
             </div>
-            <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#F3EFE6] tracking-tight">
+            <h2 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-[#F3EFE6] tracking-tight text-balance">
               What Our <span className="text-gold-gradient">Clients Say</span>
             </h2>
             <p className="text-[#CBBCA0] text-sm sm:text-base">
-              Real experiences from families, professionals, and business owners in Gujarat and across 35+ countries.
+              Real experiences from families, professionals, and business owners across India and 35+ countries.
             </p>
           </div>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center justify-between sm:justify-start space-x-3">
             <button
               onClick={() => setShowSubmitModal(true)}
               id="submit-review-btn"
-              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#F3EFE6] bg-[#1F1735] hover:bg-[#2C214C] border border-[#D4AF37]/30 transition-all flex items-center space-x-1.5 cursor-pointer"
+              className="min-h-[44px] px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-[#F3EFE6] bg-[#1F1735] hover:bg-[#2C214C] border border-[#D4AF37]/30 transition-all flex items-center space-x-1.5 cursor-pointer soft-press"
             >
               <MessageSquarePlus className="w-4 h-4 text-[#D4AF37]" />
               <span>Share Your Experience</span>
@@ -77,7 +84,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
               <button
                 onClick={handlePrev}
                 id="testimonials-prev-btn"
-                className="p-2.5 rounded-xl bg-[#1F1735] text-[#D4AF37] border border-[#D4AF37]/25 hover:bg-[#D4AF37]/20 transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#1F1735] text-[#D4AF37] border border-[#D4AF37]/25 hover:bg-[#D4AF37]/20 transition-colors soft-press"
                 aria-label="Previous Testimonial"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -85,7 +92,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
               <button
                 onClick={handleNext}
                 id="testimonials-next-btn"
-                className="p-2.5 rounded-xl bg-[#1F1735] text-[#D4AF37] border border-[#D4AF37]/25 hover:bg-[#D4AF37]/20 transition-colors"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#1F1735] text-[#D4AF37] border border-[#D4AF37]/25 hover:bg-[#D4AF37]/20 transition-colors soft-press"
                 aria-label="Next Testimonial"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -94,12 +101,15 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
           </div>
         </div>
 
-        {/* 3-Card Grid Carousel */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Mobile Smooth Snap Carousel -> Desktop 3-Card Grid */}
+        <div
+          ref={scrollContainerRef}
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 pb-2 md:pb-0"
+        >
           {filteredTestimonials.map((item, idx) => (
             <div
               key={item.id}
-              className="bg-cosmic-card bg-cosmic-card-hover rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 relative group"
+              className="bg-cosmic-card bg-cosmic-card-hover rounded-2xl p-5 sm:p-7 flex flex-col justify-between transition-all duration-300 relative group shrink-0 w-[85vw] sm:w-[68vw] md:w-auto snap-center"
             >
               <div>
                 {/* Quote watermark */}
@@ -159,18 +169,26 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
 
       </div>
 
-      {/* Share Review Modal */}
+      {/* Share Review Modal (Soft Bottom Sheet on Mobile) */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#120D24] border border-[#D4AF37]/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+        <div
+          onClick={() => setShowSubmitModal(false)}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#120D24] border-t sm:border border-[#D4AF37]/40 rounded-t-3xl sm:rounded-3xl max-w-lg w-full p-5 sm:p-8 pb-safe relative shadow-2xl max-h-[88dvh] overflow-y-auto animate-sheet-up"
+          >
+            <div className="w-10 h-1.5 rounded-full bg-[#D4AF37]/35 mx-auto mb-3 sm:hidden" />
             <button
               onClick={() => setShowSubmitModal(false)}
-              className="absolute top-4 right-4 p-2 text-[#A89C86] hover:text-[#F3EFE6]"
+              className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 min-w-[44px] min-h-[44px] flex items-center justify-center text-[#A89C86] hover:text-[#F3EFE6] rounded-full hover:bg-white/10 soft-press"
+              aria-label="Close review form"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="text-center mb-6">
+            <div className="text-center mb-5 sm:mb-6">
               <div className="w-12 h-12 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 mx-auto flex items-center justify-center text-[#D4AF37] mb-2">
                 <Star className="w-6 h-6 fill-[#D4AF37]" />
               </div>
@@ -195,7 +213,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
                       onChange={(e) => setReviewerName(e.target.value)}
                       placeholder="e.g. Dr. Rajesh Kulkarni"
                       required
-                      className="w-full px-3 py-2 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                     />
                   </div>
                   <div>
@@ -206,7 +224,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
                       onChange={(e) => setReviewerCity(e.target.value)}
                       placeholder="e.g. Pune / London"
                       required
-                      className="w-full px-3 py-2 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                     />
                   </div>
                 </div>
@@ -216,7 +234,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
                   <select
                     value={reviewerService}
                     onChange={(e) => setReviewerService(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                   >
                     <option value="Marriage Prediction & Kundli Milan">Marriage Prediction & Kundli Milan</option>
                     <option value="Career & Business Astrology">Career & Business Astrology</option>
@@ -235,13 +253,13 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = () => {
                     onChange={(e) => setReviewerText(e.target.value)}
                     placeholder="Describe how Pt. Sagar Bhargava's guidance helped your situation..."
                     required
-                    className="w-full px-3 py-2 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-lg cursor-pointer font-sans-ui"
+                  className="w-full min-h-[48px] py-3 rounded-2xl sm:rounded-xl text-sm sm:text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-lg cursor-pointer font-sans-ui soft-press"
                 >
                   Submit Review
                 </button>

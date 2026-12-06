@@ -112,7 +112,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
   };
 
   return (
-    <section id="tools" className="py-20 bg-[#0B0914] relative border-t border-[#D4AF37]/15">
+    <section id="tools" className="py-14 sm:py-20 bg-[#0B0914] relative border-t border-[#D4AF37]/15">
       {/* Background ambient lighting */}
       <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-[#673AB7]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-[#D4AF37]/10 rounded-full blur-[120px] pointer-events-none" />
@@ -120,27 +120,27 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-10 space-y-2.5 sm:space-y-3">
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#D4AF37]">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Interactive Vedic Portal</span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#F3EFE6] tracking-tight">
+          <h2 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-[#F3EFE6] tracking-tight text-balance">
             Free Vedic <span className="text-gold-gradient">Astrology Tools</span>
           </h2>
-          <p className="text-[#CBBCA0] text-base sm:text-lg">
+          <p className="text-[#CBBCA0] text-sm sm:text-lg leading-relaxed">
             Instant, mathematically authentic planetary calculations based on ancient Siddhanta & Parashari principles.
           </p>
         </div>
 
-        {/* Main Tool Selection Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+        {/* Main Tool Selection Tabs - Swipeable Rail on Mobile */}
+        <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0 mb-7 sm:mb-10">
           {[
-            { id: 'kundli', label: 'Free Kundli Generator', icon: Compass },
-            { id: 'horoscope', label: 'Daily Horoscope', icon: Sun },
-            { id: 'compatibility', label: 'Marriage Compatibility (36 Gunas)', icon: Heart },
-            { id: 'numerology', label: 'Numerology (Mulank/Bhagyank)', icon: Hash },
-            { id: 'nakshatra', label: '27 Nakshatras Guide', icon: Moon },
+            { id: 'kundli', label: 'Free Kundli Generator', mobileLabel: 'Free Kundli', icon: Compass },
+            { id: 'horoscope', label: 'Daily Horoscope', mobileLabel: 'Horoscope', icon: Sun },
+            { id: 'compatibility', label: 'Marriage Compatibility (36 Gunas)', mobileLabel: '36 Guna Match', icon: Heart },
+            { id: 'numerology', label: 'Numerology (Mulank/Bhagyank)', mobileLabel: 'Numerology', icon: Hash },
+            { id: 'nakshatra', label: '27 Nakshatras Guide', mobileLabel: '27 Nakshatras', icon: Moon },
           ].map((tab) => {
             const Icon = tab.icon;
             return (
@@ -148,14 +148,15 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
                 id={`astro-tool-tab-${tab.id}`}
-                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center space-x-2 cursor-pointer ${
+                className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center space-x-2 cursor-pointer whitespace-nowrap shrink-0 soft-press ${
                   activeTab === tab.id
                     ? 'bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] text-[#0B0914] shadow-lg shadow-[#D4AF37]/25 font-sans-ui'
                     : 'bg-[#18112E] text-[#D8CCA8] hover:bg-[#251B47] hover:text-[#F3EFE6] border border-[#D4AF37]/20'
                 }`}
               >
-                <Icon className={`w-4 h-4 ${activeTab === tab.id ? 'text-[#0B0914]' : 'text-[#D4AF37]'}`} />
-                <span>{tab.label}</span>
+                <Icon className={`w-4 h-4 shrink-0 ${activeTab === tab.id ? 'text-[#0B0914]' : 'text-[#D4AF37]'}`} />
+                <span className="sm:hidden">{tab.mobileLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </button>
             );
           })}
@@ -163,8 +164,8 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
 
         {/* TOOL 1: FREE KUNDLI GENERATOR */}
         {activeTab === 'kundli' && (
-          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-4 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
               
               {/* Form Input Column */}
               <div className="lg:col-span-5 flex flex-col justify-between">
@@ -176,7 +177,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F3EFE6] mb-2">
                     Generate Your Birth Chart
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#C4B79E] mb-6">
+                  <p className="text-xs sm:text-sm text-[#C4B79E] mb-5 sm:mb-6">
                     Enter your birth details to calculate your Ascendant (Lagna), Rashi, Nakshatra, ongoing Vimshottari Mahadasha, and lucky cosmic elements.
                   </p>
 
@@ -189,7 +190,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                         onChange={(e) => setKundliName(e.target.value)}
                         placeholder="e.g. Rahul Sharma"
                         required
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                       />
                     </div>
 
@@ -201,7 +202,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                           value={kundliDob}
                           onChange={(e) => setKundliDob(e.target.value)}
                           required
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
 
@@ -212,7 +213,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                           value={kundliTob}
                           onChange={(e) => setKundliTob(e.target.value)}
                           required
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
                     </div>
@@ -225,7 +226,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                         onChange={(e) => setKundliPob(e.target.value)}
                         placeholder="e.g. Pune, Maharashtra"
                         required
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                       />
                     </div>
 
@@ -233,7 +234,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                       type="submit"
                       disabled={isCalculatingKundli}
                       id="generate-kundli-btn"
-                      className="w-full py-3.5 rounded-xl text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-lg flex items-center justify-center space-x-2 transition-all cursor-pointer font-sans-ui mt-2"
+                      className="w-full min-h-[48px] py-3.5 rounded-xl text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-lg flex items-center justify-center space-x-2 transition-all cursor-pointer font-sans-ui mt-2 soft-press"
                     >
                       {isCalculatingKundli ? (
                         <>
@@ -258,7 +259,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
               </div>
 
               {/* Result Display Column */}
-              <div className="lg:col-span-7 bg-[#171030] rounded-2xl p-6 border border-[#D4AF37]/25 flex flex-col justify-between">
+              <div className="lg:col-span-7 bg-[#171030] rounded-2xl p-4 sm:p-6 border border-[#D4AF37]/25 flex flex-col justify-between">
                 {kundliResult && (
                   <div className="space-y-6">
                     {/* Top Result Banner */}
@@ -334,21 +335,21 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                     </div>
 
                     {/* Detailed Consultation CTA */}
-                    <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="text-xs text-[#A89C86]">
                         Want full 12-House planetary analysis & exact yearly dates?
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
                         <button
                           onClick={() => onOpenWhatsApp('Kundli Reading & Planetary Analysis')}
-                          className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md flex items-center space-x-1.5 shrink-0 cursor-pointer"
+                          className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer soft-press"
                         >
                           <MessageCircle className="w-3.5 h-3.5 text-white" />
                           <span>WhatsApp</span>
                         </button>
                         <a
                           href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                          className="px-4 py-2 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-md flex items-center space-x-1.5 shrink-0 cursor-pointer font-sans-ui"
+                          className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-md flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer font-sans-ui soft-press"
                         >
                           <Phone className="w-3.5 h-3.5 text-[#0B0914]" />
                           <span>Call</span>
@@ -366,9 +367,9 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
 
         {/* TOOL 2: DAILY & WEEKLY HOROSCOPE */}
         {activeTab === 'horoscope' && (
-          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#F3EFE6] mb-2">
+          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-4 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
+            <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+              <h3 className="font-heading text-xl sm:text-3xl font-bold text-[#F3EFE6] mb-2">
                 Select Your Rashi / Zodiac Sign
               </h3>
               <p className="text-xs sm:text-sm text-[#C4B79E]">
@@ -377,15 +378,15 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
             </div>
 
             {/* 12 Zodiac Sign Grid Selector */}
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 mb-8">
+            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 sm:gap-3 mb-6 sm:mb-8">
               {ZODIAC_SIGNS_DATA.map((zodiac) => (
                 <button
                   key={zodiac.id}
                   onClick={() => setSelectedZodiacId(zodiac.id)}
                   id={`zodiac-btn-${zodiac.id}`}
-                  className={`p-3 rounded-2xl flex flex-col items-center justify-center transition-all duration-200 cursor-pointer ${
+                  className={`min-h-[76px] p-2.5 sm:p-3 rounded-2xl flex flex-col items-center justify-center transition-all duration-200 cursor-pointer soft-press ${
                     selectedZodiacId === zodiac.id
-                      ? 'bg-gradient-to-b from-[#2E2055] to-[#1F153C] border-2 border-[#D4AF37] shadow-lg shadow-[#D4AF37]/20 scale-105'
+                      ? 'bg-gradient-to-b from-[#2E2055] to-[#1F153C] border-2 border-[#D4AF37] shadow-lg shadow-[#D4AF37]/20 sm:scale-105'
                       : 'bg-[#18112E] hover:bg-[#221842] border border-[#D4AF37]/20'
                   }`}
                 >
@@ -397,7 +398,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
             </div>
 
             {/* Selected Zodiac Deep Dive Card */}
-            <div className="bg-[#171030] rounded-2xl p-6 sm:p-8 border border-[#D4AF37]/30">
+            <div className="bg-[#171030] rounded-2xl p-4 sm:p-8 border border-[#D4AF37]/30">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#D4AF37]/20">
                 <div className="flex items-center space-x-4">
                   <div className="w-16 h-16 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-4xl">
@@ -487,8 +488,8 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
 
         {/* TOOL 3: MARRIAGE COMPATIBILITY (36 GUNAS / KUNDLI MILAN) */}
         {activeTab === 'compatibility' && (
-          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-4 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
               
               {/* Form Input Column */}
               <div className="lg:col-span-5 flex flex-col justify-between">
@@ -500,7 +501,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F3EFE6] mb-2">
                     36-Guna Marriage Matcher
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#C4B79E] mb-6">
+                  <p className="text-xs sm:text-sm text-[#C4B79E] mb-5 sm:mb-6">
                     Evaluate marital harmony, Nadi Dosha, Bhakoot, and psychological alignment between both partners.
                   </p>
 
@@ -517,7 +518,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                           onChange={(e) => setBoyName(e.target.value)}
                           placeholder="Boy's Name"
                           required
-                          className="w-full px-3 py-2 rounded-lg bg-[#120D24] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#120D24] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
                       <div>
@@ -526,7 +527,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                           value={boyDob}
                           onChange={(e) => setBoyDob(e.target.value)}
                           required
-                          className="w-full px-3 py-2 rounded-lg bg-[#120D24] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#120D24] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
                     </div>
@@ -543,7 +544,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                           onChange={(e) => setGirlName(e.target.value)}
                           placeholder="Girl's Name"
                           required
-                          className="w-full px-3 py-2 rounded-lg bg-[#120D24] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#120D24] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
                       <div>
@@ -552,7 +553,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                           value={girlDob}
                           onChange={(e) => setGirlDob(e.target.value)}
                           required
-                          className="w-full px-3 py-2 rounded-lg bg-[#120D24] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                          className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#120D24] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                         />
                       </div>
                     </div>
@@ -690,8 +691,8 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
 
         {/* TOOL 4: NUMEROLOGY CALCULATOR */}
         {activeTab === 'numerology' && (
-          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-4 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
               
               {/* Form Input */}
               <div className="lg:col-span-5 flex flex-col justify-between">
@@ -703,7 +704,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F3EFE6] mb-2">
                     Mulank & Bhagyank Calculator
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#C4B79E] mb-6">
+                  <p className="text-xs sm:text-sm text-[#C4B79E] mb-5 sm:mb-6">
                     Discover your Root Birth Number (Mulank) and Life Path Destiny Number (Bhagyank) based on ancient Indian numerological frequencies.
                   </p>
 
@@ -716,7 +717,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                         onChange={(e) => setNumName(e.target.value)}
                         placeholder="e.g. Sneha Shah"
                         required
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                       />
                     </div>
 
@@ -727,7 +728,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                         value={numDob}
                         onChange={(e) => setNumDob(e.target.value)}
                         required
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                       />
                     </div>
 
@@ -803,9 +804,9 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
 
         {/* TOOL 5: 27 NAKSHATRAS GUIDE */}
         {activeTab === 'nakshatra' && (
-          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
+          <div className="bg-[#120D26] border border-[#D4AF37]/30 rounded-3xl p-4 sm:p-8 backdrop-blur-md shadow-2xl animate-in fade-in duration-300">
             <div className="text-center max-w-2xl mx-auto mb-6">
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-[#F3EFE6] mb-2">
+              <h3 className="font-heading text-xl sm:text-3xl font-bold text-[#F3EFE6] mb-2">
                 27 Sacred Nakshatra Guide
               </h3>
               <p className="text-xs sm:text-sm text-[#C4B79E]">
@@ -820,7 +821,7 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                 value={nakshatraSearch}
                 onChange={(e) => setNakshatraSearch(e.target.value)}
                 placeholder="Search Nakshatra (e.g. Rohini, Pushya, Ashwini)..."
-                className="w-full px-4 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-xs sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
+                className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-base sm:text-sm text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
 

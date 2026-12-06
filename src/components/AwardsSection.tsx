@@ -21,7 +21,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
 
 
   return (
-    <section id="awards" className="py-20 bg-gradient-to-b from-[#0B0914] via-[#120D26] to-[#0B0914] relative overflow-hidden border-t border-[#D4AF37]/20">
+    <section id="awards" className="py-14 sm:py-20 bg-gradient-to-b from-[#0B0914] via-[#120D26] to-[#0B0914] relative overflow-hidden border-t border-[#D4AF37]/20">
       {/* Ambient background glows */}
       <div className="absolute top-1/3 -left-32 w-80 h-80 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 -right-32 w-96 h-96 bg-[#7E3AF2]/15 rounded-full blur-3xl pointer-events-none" />
@@ -29,26 +29,26 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header with Holy Shlok / Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs font-semibold uppercase tracking-wider text-[#FFDF78] backdrop-blur-md">
-            <Trophy className="w-4 h-4 text-[#D4AF37]" />
-            <span>Honoring Astro Guru • राष्ट्रीय गौरव एवं सम्मान</span>
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16 space-y-2.5 sm:space-y-3">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#FFDF78] backdrop-blur-md">
+            <Trophy className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+            <span>राष्ट्रीय गौरव एवं सम्मान</span>
           </div>
 
-          <h2 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#F3EFE6] tracking-tight">
+          <h2 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-[#F3EFE6] tracking-tight text-balance">
             National Recognition & <span className="text-gold-gradient">Prestigious Honors</span>
           </h2>
 
-          <p className="text-[#CBBCA0] text-base sm:text-lg">
+          <p className="text-[#CBBCA0] text-sm sm:text-lg">
             Felicitated by distinguished cultural institutions, national award councils, and senior Vedic scholars for unparalleled accuracy and ethical astrological guidance.
           </p>
         </div>
 
         {/* Visual Showcase: Astro Guru's Award Felicitation Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 mb-10 sm:mb-16 items-stretch">
           
           {/* Main Visual Feature Card 1: Pride National Award Felicitation */}
-          <div className="lg:col-span-6 bg-gradient-to-b from-[#181133] to-[#0E0920] border-2 border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
+          <div className="lg:col-span-6 bg-gradient-to-b from-[#181133] to-[#0E0920] border-2 border-[#D4AF37]/40 rounded-3xl p-4 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
             {/* Background Glow */}
             <div className="absolute top-0 right-0 w-48 h-48 bg-[#D4AF37]/10 rounded-full blur-2xl pointer-events-none" />
             
@@ -93,7 +93,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
           </div>
 
           {/* Main Visual Feature Card 2: Jaipur Green Developers Felicitation with Authentic Ceremony Photo */}
-          <div className="lg:col-span-6 bg-gradient-to-b from-[#181133] to-[#0E0920] border-2 border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
+          <div className="lg:col-span-6 bg-gradient-to-b from-[#181133] to-[#0E0920] border-2 border-[#D4AF37]/40 rounded-3xl p-4 sm:p-8 flex flex-col justify-between shadow-2xl relative overflow-hidden group">
             {/* Background Glow */}
             <div className="absolute top-0 left-0 w-48 h-48 bg-[#9C27B0]/10 rounded-full blur-2xl pointer-events-none" />
             
@@ -154,7 +154,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 sm:pb-0">
               {galleryPhotos.map((photo) => {
                 const activePhotoUrl = photo.id === 'gallery-jaipur-green-award' && jaipurPhoto
                   ? jaipurPhoto
@@ -164,7 +164,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
                   <div
                     key={photo.id}
                     onClick={() => setLightboxPhoto({ ...photo, imageUrl: activePhotoUrl })}
-                    className="group relative rounded-2xl overflow-hidden bg-[#120D26] border border-[#D4AF37]/30 hover:border-[#D4AF37] cursor-pointer transition-all duration-300 transform hover:-translate-y-1 shadow-lg flex flex-col"
+                    className="group relative rounded-2xl overflow-hidden bg-[#120D26] border border-[#D4AF37]/30 hover:border-[#D4AF37] cursor-pointer transition-all duration-300 transform sm:hover:-translate-y-1 shadow-lg flex flex-col shrink-0 w-[80vw] sm:w-auto snap-center soft-press"
                   >
                     <div className="aspect-[4/3] w-full overflow-hidden bg-black/40 relative">
                       <img
@@ -242,13 +242,13 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
         </div>
 
         {/* Trust Seal Banner */}
-        <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-[#17102D] via-[#241744] to-[#17102D] border border-[#D4AF37]/30 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-          <div className="flex items-center space-x-4">
-            <div className="w-14 h-14 rounded-full bg-[#D4AF37]/20 border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] shrink-0 font-serif text-2xl font-bold">
+        <div className="mt-10 sm:mt-12 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#17102D] via-[#241744] to-[#17102D] border border-[#D4AF37]/30 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:space-x-4">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#D4AF37]/20 border-2 border-[#D4AF37] flex items-center justify-center text-[#D4AF37] shrink-0 font-serif text-xl sm:text-2xl font-bold">
               ॐ
             </div>
             <div>
-              <h4 className="font-heading text-lg font-bold text-[#F3EFE6]">
+              <h4 className="font-heading text-base sm:text-lg font-bold text-[#F3EFE6]">
                 Consult Directly With National Awardee Astro Guru
               </h4>
               <p className="text-xs text-[#CDBFA7]">
@@ -257,20 +257,20 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 w-full md:w-auto">
             <button
               onClick={() => onOpenWhatsApp('Consultation with National Awardee Astro Guru')}
-              className="px-6 py-3 rounded-xl text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg whitespace-nowrap cursor-pointer flex items-center gap-2"
+              className="min-h-[46px] px-4 sm:px-6 py-3 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 soft-press"
             >
-              <MessageCircle className="w-4 h-4 text-white" />
-              <span>Chat on WhatsApp</span>
+              <MessageCircle className="w-4 h-4 text-white shrink-0" />
+              <span>WhatsApp</span>
             </button>
 
             <a
               href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              className="px-6 py-3 rounded-xl text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-lg whitespace-nowrap cursor-pointer flex items-center gap-2 font-sans-ui"
+              className="min-h-[46px] px-4 sm:px-6 py-3 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-lg whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 font-sans-ui soft-press"
             >
-              <Phone className="w-4 h-4 text-[#0B0914]" />
+              <Phone className="w-4 h-4 text-[#0B0914] shrink-0" />
               <span>Call Now</span>
             </a>
           </div>
@@ -278,28 +278,30 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
 
       </div>
 
-      {/* Fullscreen Ceremony Photo Lightbox */}
+      {/* Fullscreen Ceremony Photo Lightbox (Soft Bottom Sheet on Mobile) */}
       {lightboxPhoto && (
         <div 
           onClick={() => setLightboxPhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-in fade-in duration-200"
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/90 backdrop-blur-md"
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-[#120D26] border-2 border-[#D4AF37]/60 rounded-3xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl overflow-hidden"
+            className="relative bg-[#120D26] border-t-2 sm:border-2 border-[#D4AF37]/60 rounded-t-3xl sm:rounded-3xl max-w-2xl w-full p-4 sm:p-6 pb-safe shadow-2xl max-h-[90dvh] overflow-y-auto animate-sheet-up"
           >
+            <div className="w-10 h-1.5 rounded-full bg-[#D4AF37]/35 mx-auto mb-3 sm:hidden" />
             <button
               onClick={() => setLightboxPhoto(null)}
-              className="absolute top-4 right-4 z-20 p-2 rounded-full bg-black/60 text-[#F3EFE6] hover:bg-black/90 transition-colors cursor-pointer"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-black/60 text-[#F3EFE6] hover:bg-black/90 transition-colors cursor-pointer soft-press"
+              aria-label="Close photo view"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="relative rounded-2xl overflow-hidden bg-black max-h-[60vh] flex items-center justify-center mb-4">
+            <div className="relative rounded-2xl overflow-hidden bg-black max-h-[54dvh] sm:max-h-[60vh] flex items-center justify-center mb-4">
               <img
                 src={lightboxPhoto.imageUrl}
                 alt={lightboxPhoto.title}
-                className="max-h-[60vh] w-auto object-contain rounded-xl"
+                className="max-h-[54dvh] sm:max-h-[60vh] w-auto object-contain rounded-xl"
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -325,7 +327,7 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
             <div className="mt-4 pt-3 border-t border-[#D4AF37]/20 flex items-center justify-end">
               <button
                 onClick={() => setLightboxPhoto(null)}
-                className="px-4 py-1.5 rounded-xl text-xs font-semibold bg-[#D4AF37] text-[#0B0914] hover:bg-[#FDE08B] transition-colors"
+                className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-xs font-bold bg-[#D4AF37] text-[#0B0914] hover:bg-[#FDE08B] transition-colors soft-press"
               >
                 Close View
               </button>
@@ -334,12 +336,19 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
         </div>
       )}
 
-      {/* Award Citation Modal */}
+      {/* Award Citation Modal (Soft Bottom Sheet on Mobile) */}
       {selectedAward && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#130E26] border-2 border-[#D4AF37]/50 rounded-3xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl">
+        <div
+          onClick={() => setSelectedAward(null)}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[#130E26] border-t-2 sm:border-2 border-[#D4AF37]/50 rounded-t-3xl sm:rounded-3xl max-w-xl w-full p-5 sm:p-8 pb-safe relative shadow-2xl max-h-[88dvh] overflow-y-auto animate-sheet-up"
+          >
+            <div className="w-10 h-1.5 rounded-full bg-[#D4AF37]/35 mx-auto mb-3 sm:hidden" />
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37]">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0">
                 <Trophy className="w-6 h-6" />
               </div>
               <div>
