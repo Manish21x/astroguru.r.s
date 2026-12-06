@@ -167,7 +167,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#F3EFE6]">
                   Book Private Consultation
                 </h3>
-                <p className="text-xs text-[#D4AF37]">Astro_love_guru • Pt. Sagar Bhargava (Pune) • +91 9352479593</p>
+                <p className="text-xs text-[#D4AF37]">Astro_love_guru • Pt. Sagar Bhargava (Pune) • +91 8233308071</p>
               </div>
             </div>
 
@@ -274,7 +274,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9352479593"
+                    placeholder="8233308071"
                     required
                     className="w-full px-3 py-2 rounded-xl bg-[#1B1435] border border-[#D4AF37]/30 text-xs text-[#F3EFE6] focus:outline-none focus:border-[#D4AF37]"
                   />
@@ -405,7 +405,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   className="w-full sm:w-auto px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[#25D366] bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/30 flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>WhatsApp: 9352479593</span>
+                  <span>WhatsApp: 8233308071</span>
                 </button>
               </div>
 
