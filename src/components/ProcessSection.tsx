@@ -1,6 +1,6 @@
 import React from 'react';
-import { CalendarClock, FileSpreadsheet, Sparkles, ArrowRight, MessageCircle, Phone } from 'lucide-react';
-import { CONSULTATION_PROCESS_STEPS, ASTROLOGER_PROFILE } from '../data/astrologyData';
+import { CalendarClock, FileSpreadsheet, Sparkles, ArrowRight, MessageCircle } from 'lucide-react';
+import { CONSULTATION_PROCESS_STEPS } from '../data/astrologyData';
 
 interface ProcessSectionProps {
   onOpenWhatsApp: (topic?: string) => void;
@@ -74,7 +74,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenWhatsApp }
               {/* Step Sub-pill */}
               <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-[#D4AF37]/15 flex items-center justify-between text-xs text-[#D4AF37]">
                 <span className="font-medium">
-                  {idx === 0 && "Direct WhatsApp / Call"}
+                  {idx === 0 && "Direct WhatsApp Connect"}
                   {idx === 1 && "100% Encrypted & Private"}
                   {idx === 2 && "Personalized Remedies Included"}
                 </span>
@@ -97,15 +97,6 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenWhatsApp }
             <span>Chat on WhatsApp</span>
             <ArrowRight className="w-4 h-4 text-white shrink-0" />
           </button>
-
-          <a
-            href={`tel:${ASTROLOGER_PROFILE.phone}`}
-            id="process-call-btn"
-            className="min-h-[48px] px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl sm:rounded-xl text-sm sm:text-base font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-xl hover:shadow-[#D4AF37]/30 transition-all transform sm:hover:-translate-y-0.5 inline-flex items-center justify-center space-x-2.5 cursor-pointer font-sans-ui soft-press"
-          >
-            <Phone className="w-5 h-5 text-[#0B0914] shrink-0" />
-            <span>Call: {ASTROLOGER_PROFILE.phone}</span>
-          </a>
         </div>
 
       </div>

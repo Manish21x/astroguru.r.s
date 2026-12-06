@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, MapPin, MessageCircle, Clock, Shield, Sparkles, Heart, Instagram } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Clock, Shield, Sparkles, Heart, Instagram } from 'lucide-react';
 import { ASTROLOGER_PROFILE, SERVICES_DATA } from '../data/astrologyData';
 
 interface FooterProps {
@@ -111,13 +111,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenWhatsApp, onSelectPolicy }
               <div className="flex items-start space-x-2.5">
                 <MapPin className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
                 <span>{ASTROLOGER_PROFILE.officeAddress}</span>
-              </div>
-
-              <div className="flex items-center space-x-2.5">
-                <Phone className="w-4 h-4 text-[#D4AF37] shrink-0" />
-                <a href={`tel:${ASTROLOGER_PROFILE.phone}`} className="hover:text-[#D4AF37] transition-colors font-bold text-[#F3EFE6]">
-                  Call: {ASTROLOGER_PROFILE.phone}
-                </a>
               </div>
 
               <div className="flex items-center space-x-2.5">

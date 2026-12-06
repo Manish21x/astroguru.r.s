@@ -9,7 +9,6 @@ import {
   Check, 
   X as XIcon, 
   MessageCircle,
-  Phone,
   ArrowRight
 } from 'lucide-react';
 import { TRUST_PILLARS, ASTROLOGER_PROFILE } from '../data/astrologyData';
@@ -194,25 +193,17 @@ export const WhyChooseUs: React.FC<WhyChooseUsProps> = ({ onOpenWhatsApp }) => {
           <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#D4AF37]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div>
               <div className="text-sm font-bold text-[#F3EFE6]">Ready to experience authentic Vedic clarity?</div>
-              <div className="text-xs text-[#A89C86]">Connect directly via WhatsApp or direct phone call with {ASTROLOGER_PROFILE.name}.</div>
+              <div className="text-xs text-[#A89C86]">Connect directly via WhatsApp with {ASTROLOGER_PROFILE.name}.</div>
             </div>
-            <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
+            <div className="flex items-center w-full sm:w-auto">
               <button
                 onClick={() => onOpenWhatsApp('Authentic Vedic Consultation Request')}
                 id="why-us-whatsapp-cta-btn"
-                className="min-h-[46px] px-4 sm:px-5 py-2.5 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg flex items-center justify-center space-x-2 cursor-pointer soft-press"
+                className="w-full sm:w-auto min-h-[46px] px-6 py-2.5 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg flex items-center justify-center space-x-2 cursor-pointer soft-press"
               >
                 <MessageCircle className="w-4 h-4 text-white shrink-0" />
-                <span>WhatsApp</span>
+                <span>Chat on WhatsApp</span>
               </button>
-              <a
-                href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                id="why-us-call-cta-btn"
-                className="min-h-[46px] px-4 sm:px-5 py-2.5 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-lg flex items-center justify-center space-x-2 cursor-pointer font-sans-ui soft-press"
-              >
-                <Phone className="w-4 h-4 text-[#0B0914] shrink-0" />
-                <span>Call Now</span>
-              </a>
             </div>
           </div>
         </div>

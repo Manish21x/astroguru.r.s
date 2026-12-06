@@ -1,7 +1,6 @@
 import React from 'react';
-import { X, CheckCircle, Sparkles, Clock, Phone, MessageCircle, ShieldCheck } from 'lucide-react';
+import { X, CheckCircle, Sparkles, Clock, MessageCircle, ShieldCheck } from 'lucide-react';
 import { ServiceItem } from '../types';
-import { ASTROLOGER_PROFILE } from '../data/astrologyData';
 
 interface ServiceDetailModalProps {
   service: ServiceItem | null;
@@ -104,28 +103,17 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({ service,
             Close
           </button>
 
-          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
-            <button
-              onClick={() => {
-                onClose();
-                onOpenWhatsApp(service.title);
-              }}
-              id="service-detail-whatsapp-btn"
-              className="min-h-[46px] px-4 sm:px-5 py-2.5 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg flex items-center justify-center space-x-1.5 cursor-pointer soft-press"
-            >
-              <MessageCircle className="w-4 h-4 text-white shrink-0" />
-              <span>WhatsApp</span>
-            </button>
-
-            <a
-              href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              id="service-detail-call-btn"
-              className="min-h-[46px] px-4 sm:px-5 py-2.5 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-lg flex items-center justify-center space-x-1.5 cursor-pointer font-sans-ui soft-press"
-            >
-              <Phone className="w-4 h-4 text-[#0B0914] shrink-0" />
-              <span>Call Now</span>
-            </a>
-          </div>
+          <button
+            onClick={() => {
+              onClose();
+              onOpenWhatsApp(service.title);
+            }}
+            id="service-detail-whatsapp-btn"
+            className="w-full sm:w-auto min-h-[46px] px-6 py-2.5 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg flex items-center justify-center space-x-2 cursor-pointer soft-press"
+          >
+            <MessageCircle className="w-4 h-4 text-white shrink-0" />
+            <span>Consult on WhatsApp</span>
+          </button>
         </div>
 
       </div>

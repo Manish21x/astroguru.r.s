@@ -1,7 +1,6 @@
 import React from 'react';
-import { X, Calendar, Clock, User, Sparkles, Tag, ArrowLeft, Share2, MessageCircle, Phone } from 'lucide-react';
+import { X, Calendar, Clock, User, Sparkles, Tag, ArrowLeft, Share2, MessageCircle } from 'lucide-react';
 import { BlogPostItem } from '../types';
-import { ASTROLOGER_PROFILE } from '../data/astrologyData';
 
 interface ArticleModalProps {
   article: BlogPostItem | null;
@@ -90,26 +89,16 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({ article, onClose, on
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
-            <button
-              onClick={() => {
-                onClose();
-                onOpenWhatsApp(`Discussion regarding: ${article.title}`);
-              }}
-              className="min-h-[46px] px-4 py-2.5 rounded-2xl sm:rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md cursor-pointer flex items-center justify-center gap-1.5 soft-press"
-            >
-              <MessageCircle className="w-4 h-4 text-white shrink-0" />
-              <span>WhatsApp</span>
-            </button>
-
-            <a
-              href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              className="min-h-[46px] px-4 py-2.5 rounded-2xl sm:rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-md cursor-pointer flex items-center justify-center gap-1.5 font-sans-ui soft-press"
-            >
-              <Phone className="w-4 h-4 text-[#0B0914] shrink-0" />
-              <span>Call Guru</span>
-            </a>
-          </div>
+          <button
+            onClick={() => {
+              onClose();
+              onOpenWhatsApp(`Discussion regarding: ${article.title}`);
+            }}
+            className="w-full sm:w-auto min-h-[46px] px-5 py-2.5 rounded-2xl sm:rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md cursor-pointer flex items-center justify-center gap-1.5 soft-press shrink-0"
+          >
+            <MessageCircle className="w-4 h-4 text-white shrink-0" />
+            <span>Discuss on WhatsApp</span>
+          </button>
         </div>
 
       </div>

@@ -17,7 +17,7 @@ import { PolicyModal } from './components/PolicyModal';
 import { AstrologerPhotoProvider } from './utils/photoStorage';
 import { ServiceItem, BlogPostItem } from './types';
 import { ASTROLOGER_PROFILE } from './data/astrologyData';
-import { MessageCircle, Phone, ShieldCheck, Lock, Instagram } from 'lucide-react';
+import { MessageCircle, ShieldCheck, Lock, Instagram } from 'lucide-react';
 
 export default function App() {
   // Modal States
@@ -110,15 +110,6 @@ export default function App() {
 
         {/* Desktop Floating Action Buttons */}
         <aside aria-label="Quick Contact Options" className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col items-end space-y-3">
-          <a
-            href={`tel:${ASTROLOGER_PROFILE.phone}`}
-            id="floating-call-btn"
-            className="w-13 h-13 rounded-full bg-[#1B1435] text-[#FFDF78] border-2 border-[#D4AF37]/50 shadow-2xl flex items-center justify-center hover:scale-110 hover:border-[#FFDF78] transition-all duration-200"
-            title="Direct Phone Call"
-          >
-            <Phone className="w-5 h-5" />
-          </a>
-
           <button
             onClick={() => handleOpenWhatsApp()}
             id="floating-whatsapp-btn"
@@ -164,23 +155,15 @@ export default function App() {
             </button>
 
             <a
-              href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              id="mobile-dock-call-btn"
-              className="flex-1 min-h-[44px] px-3 py-2 rounded-2xl bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] text-[#0B0914] font-bold text-xs flex items-center justify-center gap-1.5 shadow-lg shadow-[#D4AF37]/20 soft-press"
-            >
-              <Phone className="w-4 h-4 shrink-0" />
-              <span className="whitespace-nowrap">Call Now</span>
-            </a>
-
-            <a
               href={ASTROLOGER_PROFILE.instagram}
               target="_blank"
               rel="noopener noreferrer"
               id="mobile-dock-instagram-btn"
-              className="min-w-[44px] min-h-[44px] rounded-2xl bg-[#E1306C]/15 border border-[#E1306C]/35 text-[#FF80AB] flex items-center justify-center shrink-0 soft-press"
+              className="min-h-[44px] px-4 py-2 rounded-2xl bg-[#E1306C]/15 border border-[#E1306C]/35 text-[#FF80AB] font-semibold text-xs flex items-center justify-center gap-1.5 shrink-0 soft-press"
               aria-label="Follow on Instagram"
             >
-              <Instagram className="w-4 h-4" />
+              <Instagram className="w-4 h-4 shrink-0" />
+              <span className="whitespace-nowrap">Instagram</span>
             </a>
           </div>
         </nav>

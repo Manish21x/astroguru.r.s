@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, CheckCircle, Shield, Sparkles, BookOpen, Star, ArrowRight, X, HeartHandshake, Compass, GraduationCap, Trophy, Medal, Instagram, MessageCircle, Phone } from 'lucide-react';
+import { Award, CheckCircle, Shield, Sparkles, BookOpen, Star, ArrowRight, X, HeartHandshake, Compass, GraduationCap, Trophy, Medal, Instagram, MessageCircle } from 'lucide-react';
 import { ASTROLOGER_PROFILE } from '../data/astrologyData';
 import { useAstrologerPhoto } from '../utils/photoStorage';
 import astrologerPortrait from '../assets/images/astrologer_portrait.png';
@@ -205,25 +205,14 @@ export const TrustSection: React.FC<TrustSectionProps> = ({ onOpenWhatsApp }) =>
                 <span>Know More About Astro Guru</span>
               </button>
 
-              <div className="grid grid-cols-2 sm:flex gap-2.5 sm:gap-4">
-                <button
-                  onClick={() => onOpenWhatsApp('Vedic Astrology Consultation with Pt. Sagar Bhargava')}
-                  id="about-whatsapp-consult-btn"
-                  className="min-h-[46px] px-4 sm:px-6 py-3 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg flex items-center justify-center space-x-2 cursor-pointer soft-press"
-                >
-                  <MessageCircle className="w-4 h-4 text-white shrink-0" />
-                  <span>WhatsApp</span>
-                </button>
-
-                <a
-                  href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                  id="about-call-consult-btn"
-                  className="min-h-[46px] px-4 sm:px-6 py-3 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-lg transition-all flex items-center justify-center space-x-2 cursor-pointer font-sans-ui soft-press"
-                >
-                  <Phone className="w-4 h-4 text-[#0B0914] shrink-0" />
-                  <span>Call Now</span>
-                </a>
-              </div>
+              <button
+                onClick={() => onOpenWhatsApp('Vedic Astrology Consultation with Pt. Sagar Bhargava')}
+                id="about-whatsapp-consult-btn"
+                className="min-h-[46px] px-5 sm:px-6 py-3 rounded-2xl sm:rounded-xl text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg flex items-center justify-center space-x-2 cursor-pointer soft-press"
+              >
+                <MessageCircle className="w-4 h-4 text-white shrink-0" />
+                <span>Chat on WhatsApp</span>
+              </button>
             </div>
 
           </div>
@@ -287,26 +276,16 @@ export const TrustSection: React.FC<TrustSectionProps> = ({ onOpenWhatsApp }) =>
                 <span>Follow {ASTROLOGER_PROFILE.instagramHandle}</span>
               </a>
 
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => {
-                    setShowBioModal(false);
-                    onOpenWhatsApp('Consultation with Pt. Sagar Bhargava');
-                  }}
-                  className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md cursor-pointer flex items-center gap-1.5"
-                >
-                  <MessageCircle className="w-4 h-4 text-white" />
-                  <span>WhatsApp</span>
-                </button>
-
-                <a
-                  href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                  className="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] shadow-md cursor-pointer flex items-center gap-1.5 font-sans-ui"
-                >
-                  <Phone className="w-4 h-4 text-[#0B0914]" />
-                  <span>Call</span>
-                </a>
-              </div>
+              <button
+                onClick={() => {
+                  setShowBioModal(false);
+                  onOpenWhatsApp('Consultation with Pt. Sagar Bhargava');
+                }}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md cursor-pointer flex items-center gap-1.5 soft-press"
+              >
+                <MessageCircle className="w-4 h-4 text-white" />
+                <span>Chat on WhatsApp</span>
+              </button>
             </div>
           </div>
         </div>

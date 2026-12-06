@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Award, Trophy, Star, Sparkles, ShieldCheck, CheckCircle2, Medal, ExternalLink, ChevronRight, X, ZoomIn, MessageCircle, Phone } from 'lucide-react';
-import { HONORS_AND_AWARDS, ASTROLOGER_PROFILE, AwardItem } from '../data/astrologyData';
+import { Award, Trophy, Star, Sparkles, ShieldCheck, CheckCircle2, Medal, ExternalLink, ChevronRight, X, ZoomIn, MessageCircle } from 'lucide-react';
+import { HONORS_AND_AWARDS, AwardItem } from '../data/astrologyData';
 import { CeremonyPhotoCard } from './CeremonyPhotoCard';
 import { useAstrologerPhoto } from '../utils/photoStorage';
 import astrologerPortrait from '../assets/images/astrologer_portrait.png';
@@ -252,27 +252,19 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
                 Consult Directly With National Awardee Astro Guru
               </h4>
               <p className="text-xs text-[#CDBFA7]">
-                Experience 1-on-1 private telephonic or direct in-person consultation with personalized Janam Kundli analysis.
+                Experience 1-on-1 private WhatsApp or direct in-person consultation with personalized Janam Kundli analysis.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3 w-full md:w-auto">
+          <div className="flex items-center w-full md:w-auto">
             <button
               onClick={() => onOpenWhatsApp('Consultation with National Awardee Astro Guru')}
-              className="min-h-[46px] px-4 sm:px-6 py-3 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 soft-press"
+              className="w-full md:w-auto min-h-[46px] px-6 py-3 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-lg whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 soft-press"
             >
               <MessageCircle className="w-4 h-4 text-white shrink-0" />
-              <span>WhatsApp</span>
+              <span>Chat on WhatsApp</span>
             </button>
-
-            <a
-              href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              className="min-h-[46px] px-4 sm:px-6 py-3 rounded-2xl sm:rounded-xl text-xs sm:text-sm font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-lg whitespace-nowrap cursor-pointer flex items-center justify-center gap-2 font-sans-ui soft-press"
-            >
-              <Phone className="w-4 h-4 text-[#0B0914] shrink-0" />
-              <span>Call Now</span>
-            </a>
           </div>
         </div>
 
@@ -405,15 +397,8 @@ export const AwardsSection: React.FC<AwardsSectionProps> = ({ onOpenWhatsApp }) 
                 className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] flex items-center gap-1.5 cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 text-white" />
-                <span>WhatsApp</span>
+                <span>Chat on WhatsApp</span>
               </button>
-              <a
-                href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                className="px-5 py-2 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] flex items-center gap-1.5 font-sans-ui"
-              >
-                <Phone className="w-4 h-4 text-[#0B0914]" />
-                <span>Call</span>
-              </a>
             </div>
           </div>
         </div>

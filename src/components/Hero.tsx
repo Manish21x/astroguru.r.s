@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MessageCircle, ArrowRight, ShieldCheck, Star, Sparkles, CheckCircle2, Award, Heart, Briefcase, Users, Trophy, Medal, Instagram } from 'lucide-react';
+import { MessageCircle, ArrowRight, ShieldCheck, Star, Sparkles, CheckCircle2, Award, Heart, Briefcase, Users, Trophy, Medal, Instagram } from 'lucide-react';
 import { ASTROLOGER_PROFILE } from '../data/astrologyData';
 import { useAstrologerPhoto } from '../utils/photoStorage';
 import astrologerPortrait from '../assets/images/astrologer_portrait.png';
@@ -103,15 +103,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWhatsApp, onExploreServices })
 
               <div className="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-3.5">
                 <a
-                  href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                  id="hero-call-btn"
-                  className="min-h-[48px] px-4 sm:px-6 py-3.5 sm:py-4 rounded-2xl sm:rounded-xl text-sm sm:text-base font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-xl hover:shadow-[#D4AF37]/25 transition-all transform sm:hover:-translate-y-0.5 flex items-center justify-center space-x-2 cursor-pointer font-sans-ui soft-press"
-                >
-                  <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-[#0B0914] shrink-0" />
-                  <span className="whitespace-nowrap">Call Now</span>
-                </a>
-
-                <a
                   href={ASTROLOGER_PROFILE.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -126,7 +117,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenWhatsApp, onExploreServices })
                 <a
                   href="#awards"
                   id="hero-view-awards-btn"
-                  className="hidden sm:flex min-h-[48px] px-5 py-4 rounded-xl text-base font-semibold text-[#F3EFE6] bg-[#1C1533]/80 hover:bg-[#281E48] border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 transition-all items-center justify-center space-x-2 cursor-pointer soft-press"
+                  className="flex min-h-[48px] px-4 sm:px-5 py-3.5 sm:py-4 rounded-2xl sm:rounded-xl text-sm sm:text-base font-semibold text-[#F3EFE6] bg-[#1C1533]/80 hover:bg-[#281E48] border border-[#D4AF37]/30 hover:border-[#D4AF37]/60 transition-all items-center justify-center space-x-2 cursor-pointer soft-press"
                 >
                   <Trophy className="w-4 h-4 text-[#D4AF37]" />
                   <span>Honors</span>

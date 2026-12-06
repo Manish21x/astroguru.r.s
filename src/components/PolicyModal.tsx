@@ -50,7 +50,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policyName, onClose })
           {policyName === 'Terms of Service' && (
             <>
               <p><strong>1. Appointment Scheduling:</strong> Consultation slots are reserved upon receipt of confirmed birth data. Rescheduling is available up to 4 hours prior to the session.</p>
-              <p><strong>2. Mode of Delivery:</strong> Consultations are conducted via direct telephonic phone call, detailed written Kundli report, or in-person at our office in Pune, Maharashtra.</p>
+              <p><strong>2. Mode of Delivery:</strong> Consultations are conducted via WhatsApp consultation, detailed written Kundli report, or in-person at our office in Pune, Maharashtra.</p>
               <p><strong>3. Remedy Deliverables:</strong> Prescribed mantras, yantras, or gemstone recommendations are provided in a written summary post-consultation.</p>
             </>
           )}

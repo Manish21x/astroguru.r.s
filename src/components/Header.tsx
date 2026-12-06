@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Phone, Calendar, Menu, X, MessageCircle, Moon, Sun, ShieldCheck, Instagram } from 'lucide-react';
+import { Sparkles, Calendar, Menu, X, MessageCircle, Moon, Sun, ShieldCheck, Instagram } from 'lucide-react';
 import { ASTROLOGER_PROFILE } from '../data/astrologyData';
 
 interface HeaderProps {
@@ -67,14 +67,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenWhatsApp }) => {
             >
               <Instagram className="w-3.5 h-3.5 text-[#FF6B9D]" />
               <span className="hidden md:inline">{ASTROLOGER_PROFILE.instagramHandle}</span>
-            </a>
-            <a 
-              href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              id="header-phone-link"
-              className="flex items-center space-x-1.5 text-[#F3EFE6] hover:text-[#D4AF37] transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>Direct: {ASTROLOGER_PROFILE.phone}</span>
             </a>
             <div className="hidden lg:flex items-center space-x-1 text-[#CBBCA0]">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -150,15 +142,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenWhatsApp }) => {
               <MessageCircle className="w-4 h-4 text-white" />
               <span>WhatsApp Chat</span>
             </button>
-
-            <a
-              href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              id="header-call-btn"
-              className="px-4 py-2 rounded-xl text-sm font-semibold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-md hover:shadow-[#D4AF37]/30 transition-all transform hover:-translate-y-0.5 flex items-center space-x-1.5 cursor-pointer font-sans-ui whitespace-nowrap"
-            >
-              <Phone className="w-4 h-4 text-[#0B0914]" />
-              <span>Call Now</span>
-            </a>
           </div>
 
           {/* Mobile Compact Actions (Clean, Airy, 44px+ Touch Targets) */}
@@ -172,15 +155,6 @@ export const Header: React.FC<HeaderProps> = ({ onOpenWhatsApp }) => {
               aria-label="Instagram Profile"
             >
               <Instagram className="w-5 h-5" />
-            </a>
-
-            <a
-              href={`tel:${ASTROLOGER_PROFILE.phone}`}
-              id="mobile-header-call-btn"
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#D4AF37]/15 text-[#FFDF78] border border-[#D4AF37]/30 soft-press"
-              aria-label="Direct Phone Call"
-            >
-              <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>
 
             <button
@@ -263,25 +237,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenWhatsApp }) => {
                 <span>Chat on WhatsApp</span>
               </button>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                  className="min-h-[48px] py-3 px-3 rounded-2xl font-bold text-xs sm:text-sm text-center text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] shadow-lg flex items-center justify-center space-x-1.5 soft-press"
-                >
-                  <Phone className="w-4 h-4 text-[#0B0914] shrink-0" />
-                  <span className="truncate">Call Now</span>
-                </a>
-
-                <a
-                  href={ASTROLOGER_PROFILE.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[48px] py-3 px-3 rounded-2xl font-semibold text-xs sm:text-sm text-center text-[#FF80AB] bg-[#E1306C]/15 border border-[#E1306C]/35 flex items-center justify-center space-x-1.5 soft-press"
-                >
-                  <Instagram className="w-4 h-4 text-[#FF80AB] shrink-0" />
-                  <span className="truncate">Instagram</span>
-                </a>
-              </div>
+              <a
+                href={ASTROLOGER_PROFILE.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[48px] py-3 px-4 rounded-2xl font-semibold text-sm text-center text-[#FF80AB] bg-[#E1306C]/15 border border-[#E1306C]/35 flex items-center justify-center space-x-2 soft-press"
+              >
+                <Instagram className="w-4 h-4 text-[#FF80AB] shrink-0" />
+                <span>Follow on Instagram</span>
+              </a>
             </div>
           </div>
         </div>

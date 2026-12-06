@@ -16,11 +16,10 @@ import {
   ArrowRight,
   Flame,
   Star,
-  MessageCircle,
-  Phone
+  MessageCircle
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { ZODIAC_SIGNS_DATA, NAKSHATRAS_DATA, ASTROLOGER_PROFILE } from '../data/astrologyData';
+import { ZODIAC_SIGNS_DATA, NAKSHATRAS_DATA } from '../data/astrologyData';
 import { calculateKundli, calculateCompatibility, calculateNumerology } from '../utils/astrologyCalculations';
 import { KundliResult, CompatibilityResult } from '../types';
 
@@ -339,21 +338,14 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                       <div className="text-xs text-[#A89C86]">
                         Want full 12-House planetary analysis & exact yearly dates?
                       </div>
-                      <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                      <div className="flex items-center w-full sm:w-auto">
                         <button
                           onClick={() => onOpenWhatsApp('Kundli Reading & Planetary Analysis')}
-                          className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer soft-press"
+                          className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer soft-press"
                         >
                           <MessageCircle className="w-3.5 h-3.5 text-white" />
-                          <span>WhatsApp</span>
+                          <span>Chat on WhatsApp</span>
                         </button>
-                        <a
-                          href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                          className="min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-md flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer font-sans-ui soft-press"
-                        >
-                          <Phone className="w-3.5 h-3.5 text-[#0B0914]" />
-                          <span>Call</span>
-                        </a>
                       </div>
                     </div>
 
@@ -663,21 +655,14 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                       <div className="text-xs text-[#A89C86]">
                         Need Navamsha (D-9) deep matchmaking & Manglik verification?
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center w-full sm:w-auto">
                         <button
                           onClick={() => onOpenWhatsApp('Kundli Milan & Marriage Compatibility Match')}
-                          className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md flex items-center space-x-1.5 shrink-0 cursor-pointer"
+                          className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] shadow-md flex items-center justify-center space-x-1.5 shrink-0 cursor-pointer soft-press"
                         >
                           <MessageCircle className="w-3.5 h-3.5 text-white" />
-                          <span>WhatsApp</span>
+                          <span>Chat on WhatsApp</span>
                         </button>
-                        <a
-                          href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                          className="px-4 py-2 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] shadow-md flex items-center space-x-1.5 shrink-0 cursor-pointer font-sans-ui"
-                        >
-                          <Phone className="w-3.5 h-3.5 text-[#0B0914]" />
-                          <span>Call</span>
-                        </a>
                       </div>
                     </div>
 
@@ -783,18 +768,11 @@ export const AstrologyTools: React.FC<AstrologyToolsProps> = ({ onOpenWhatsApp }
                 <div className="flex flex-wrap justify-end gap-2">
                   <button
                     onClick={() => onOpenWhatsApp('Name & Mobile Numerology Consultation')}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] flex items-center gap-1.5 cursor-pointer"
+                    className="w-full sm:w-auto min-h-[44px] px-5 py-2 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] flex items-center justify-center gap-1.5 cursor-pointer soft-press"
                   >
                     <MessageCircle className="w-3.5 h-3.5 text-white" />
                     <span>WhatsApp Numerology</span>
                   </button>
-                  <a
-                    href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] flex items-center gap-1.5 cursor-pointer font-sans-ui"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#0B0914]" />
-                    <span>Call Now</span>
-                  </a>
                 </div>
               </div>
 

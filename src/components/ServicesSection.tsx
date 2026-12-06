@@ -12,10 +12,9 @@ import {
   Check, 
   Clock, 
   Star,
-  MessageCircle,
-  Phone
+  MessageCircle
 } from 'lucide-react';
-import { SERVICES_DATA, ASTROLOGER_PROFILE } from '../data/astrologyData';
+import { SERVICES_DATA } from '../data/astrologyData';
 import { ServiceItem } from '../types';
 
 interface ServicesSectionProps {
@@ -168,25 +167,14 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   </button>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => onOpenWhatsApp(service.title)}
-                    id={`whatsapp-service-${service.id}`}
-                    className="min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all shadow-md flex items-center justify-center space-x-1.5 cursor-pointer soft-press"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 text-white shrink-0" />
-                    <span>WhatsApp</span>
-                  </button>
-
-                  <a
-                    href={`tel:${ASTROLOGER_PROFILE.phone}`}
-                    id={`call-service-${service.id}`}
-                    className="min-h-[44px] py-2.5 px-3 rounded-xl text-xs font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] transition-all shadow-md flex items-center justify-center space-x-1.5 cursor-pointer font-sans-ui soft-press"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-[#0B0914] shrink-0" />
-                    <span>Call Now</span>
-                  </a>
-                </div>
+                <button
+                  onClick={() => onOpenWhatsApp(service.title)}
+                  id={`whatsapp-service-${service.id}`}
+                  className="w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-bold text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all shadow-md flex items-center justify-center space-x-2 cursor-pointer soft-press"
+                >
+                  <MessageCircle className="w-4 h-4 text-white shrink-0" />
+                  <span>Consult on WhatsApp</span>
+                </button>
               </div>
 
             </div>

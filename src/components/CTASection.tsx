@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, ShieldCheck, Phone, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
+import { MessageCircle, ShieldCheck, Clock, CheckCircle2, ArrowRight } from 'lucide-react';
 import { ASTROLOGER_PROFILE } from '../data/astrologyData';
 
 interface CTASectionProps {
@@ -29,7 +29,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onOpenWhatsApp }) => {
 
         {/* Subtext */}
         <p className="text-sm sm:text-lg md:text-xl text-[#CBBCA0] max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
-          Connect directly with <span className="text-[#F3EFE6] font-medium">{ASTROLOGER_PROFILE.name}</span> via WhatsApp chat or a direct phone call for instant, authentic astrological remedies.
+          Connect directly with <span className="text-[#F3EFE6] font-medium">{ASTROLOGER_PROFILE.name}</span> via WhatsApp chat for instant, authentic astrological remedies.
         </p>
 
         {/* Action Buttons */}
@@ -43,15 +43,6 @@ export const CTASection: React.FC<CTASectionProps> = ({ onOpenWhatsApp }) => {
             <span>Chat on WhatsApp</span>
             <ArrowRight className="w-4 h-4 text-white shrink-0" />
           </button>
-
-          <a
-            href={`tel:${ASTROLOGER_PROFILE.phone}`}
-            id="cta-call-btn"
-            className="w-full sm:w-auto min-h-[48px] px-7 py-3.5 sm:py-4 rounded-2xl sm:rounded-xl text-sm sm:text-base font-bold text-[#0B0914] bg-gradient-to-r from-[#FDE08B] via-[#D4AF37] to-[#B38E1B] hover:from-[#FFF1B8] hover:to-[#C69C20] shadow-xl hover:shadow-[#D4AF37]/30 transition-all transform sm:hover:-translate-y-0.5 flex items-center justify-center space-x-2.5 cursor-pointer font-sans-ui soft-press"
-          >
-            <Phone className="w-5 h-5 text-[#0B0914] shrink-0" />
-            <span>Call: {ASTROLOGER_PROFILE.phone}</span>
-          </a>
         </div>
 
         {/* Trust Badges Bar */}
@@ -66,7 +57,7 @@ export const CTASection: React.FC<CTASectionProps> = ({ onOpenWhatsApp }) => {
           </div>
           <div className="flex items-center space-x-2">
             <Clock className="w-4 h-4 text-[#D4AF37] shrink-0" />
-            <span>Instant WhatsApp & Call Response</span>
+            <span>Instant WhatsApp Response</span>
           </div>
         </div>
 

@@ -784,7 +784,7 @@ export const CONSULTATION_PROCESS_STEPS = [
   {
     stepNumber: "01",
     title: "Book Your Consultation",
-    description: "Select your preferred consultation topic (Marriage, Career, Kundli, Vastu), choose an available slot, and confirm your preferred mode (Phone, In-Person, or PDF Report).",
+    description: "Select your preferred consultation topic (Marriage, Career, Kundli, Vastu), choose an available slot, and confirm your preferred mode (WhatsApp, In-Person, or PDF Report).",
     iconName: "CalendarClock"
   },
   {
